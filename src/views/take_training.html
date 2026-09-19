@@ -1,0 +1,57 @@
+<div class="take_attendance">
+    <h3 class="tittle_register">Registrar Capacitaciones</h3>
+    <div class="take_attendance_content"> 
+        <div class="register_in_attendance">
+            <div class="register_attendance_content">
+                <h4 class="tittle_register_attendance">Detalles de la Capacitación</h4>
+                
+                <form action="" class="form_attendance" id="form-capacitacion">
+                    
+                    <label for="training_id_tecnico">ID Técnico:</label>
+                    <input type="text" id="training_id_tecnico" placeholder="ID (5 caracteres)" maxlength="5">
+
+                    <label for="curso-select">Nombre del Curso:</label>
+                    <select id="curso-select" name="curso">
+                        <option value="">-- Elige un curso --</option>
+                        <option value="Mecánica General">Mecánica General</option>
+                        <option value="Electricidad y Electrónica Básica">Electricidad y Electrónica Básica</option>
+                        <option value="Mantenimiento Preventivo">Mantenimiento Preventivo</option>
+                        <option value="Interpretación de Manuales">Interpretación de Manuales</option>
+                    </select>
+                    
+                    <label for="fecha-capacitacion">Fecha de Realización:</label>
+                    <input type="date" id="fecha-capacitacion">
+
+                    <div class="form_group_status">
+                        <label style="display:block; margin-bottom: 0.5rem; font-weight:bold;">Estado del curso:</label>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="status-terminado" name="estatus_curso" value="Terminado" checked>
+                            <label for="status-terminado">Terminó satisfactoriamente</label>
+                        </div>
+
+                        <div class="radio-option">
+                            <input type="radio" id="status-medias" name="estatus_curso" value="A medias">
+                            <label for="status-medias">Lo dejó a medias</label>
+                        </div>
+
+                        <div class="radio-option">
+                            <input type="radio" id="status-no" name="estatus_curso" value="No termino">
+                            <label for="status-no">No lo terminó</label>
+                        </div>
+                    </div>
+
+                    <div class="form_group_file" style="margin-top: 15px;">
+                        <label for="file-certificado" style="display:block; margin-bottom:5px;">Subir Certificado (PDF o Imagen):</label>
+                        <input type="file" id="file-certificado" accept=".pdf, .jpg, .jpeg, .png">
+                        <small style="color:#666; font-size: 0.8rem;">* Solo obligatorio si terminó el curso.</small>
+                    </div>
+
+                    <input id="submit-capacitacion" type="submit" value="Enviar" disabled> 
+                </form>
+
+                <span id="alerta-capacitacion" class="alerta-mensaje"></span>
+            </div>
+        </div>
+    </div>
+</div>

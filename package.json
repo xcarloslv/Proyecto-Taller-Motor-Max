@@ -1,0 +1,80 @@
+{
+  "name": "proyecto",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "electron src/index.js",
+    "dist": "electron-builder"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "mssql": "^12.0.0"
+  },
+  "keywords": [],
+  "devDependencies": {
+    "electron": "^38.3.0",
+    "electron-builder": "^26.0.12",
+    "electron-reload": "^2.0.0-alpha.1"
+  },
+  "build": {
+    "appId": "com.MotorMax.gestiontaller",
+    "productName": "Gestion Taller MotorMax",
+    "files": [
+      "src/index.js",
+      "src/app.js",
+      "src/style.css",
+      "src/views/**/*",
+      "src/img/**/*",
+      "!node_modules/**/*",
+      "node_modules/mssql/**/*",
+      "node_modules/tedious/**/*",
+      "node_modules/debug/**/*",
+      "node_modules/ms/**/*",
+      "node_modules/@tediousjs/connection-string/**/*",
+      "node_modules/tarn/**/*",
+      "node_modules/tslib/**/*",
+      "node_modules/@typespec/ts-http-runtime/**/*",
+      "node_modules/@azure/**/*",
+      "node_modules/uuid/**/*",
+      "node_modules/jsonwebtoken/**/*",
+      "node_modules/jws/**/*",
+      "node_modules/safe-buffer/**/*",
+      "node_modules/jwa/**/*",
+      "node_modules/ecdsa-sig-formatter/**/*",
+      "node_modules/semver/**/*",
+      "node_modules/lru-cache/**/*",
+      "node_modules/yallist/**/*",
+      "node_modules/buffer-equal-constant-time/**/*",
+      "node_modules/lodash.includes/**/*",
+      "node_modules/lodash.isboolean/**/*",
+      "node_modules/lodash.isinteger/**/*",
+      "node_modules/lodash.isnumber/**/*",
+      "node_modules/lodash.isplainobject/**/*",
+      "node_modules/lodash.isstring/**/*",
+      "node_modules/lodash.once/**/*",
+      "node_modules/https-proxy-agent/**/*",
+      "node_modules/agent-base/**/*",
+      "node_modules/http-proxy-agent/**/*",
+      "node_modules/sprintf-js/**/*",
+      "node_modules/js-md4/**/*",
+      "node_modules/native-duplexpair/**/*",
+      "node_modules/bl/**/*",
+      "node_modules/readable-stream/**/*",
+      "node_modules/process/**/*",
+      "node_modules/string_decoder/**/*",
+      "node_modules/inherits/**/*",
+      "node_modules/@js-joda/core/**/*",
+      "node_modules/iconv-lite/**/*",
+      "node_modules/safer-buffer/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "directories": {
+      "buildResources": "build"
+    }
+  }
+}

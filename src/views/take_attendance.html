@@ -1,0 +1,36 @@
+<div class="take_attendance">
+    <h3 class="tittle_register">Registro de Asistencia</h3>
+    <div class="take_attendance_content"> 
+        <div class="register_in_attendance">
+            <div class="register_attendance_content">
+                <h4 class="tittle_register_attendance">Registro Entrada</h4>
+                <form action="" class="form_attendance" id="form-entrada">
+                    <label for="id_in">ID</label>
+                    <input type="text" id="id_in" placeholder="ID (5 caracteres)" name="id_in" maxlength="5"> 
+                    <div class="form_group_hz">
+                        <label for="reloj">Hora de Entrada: </label>
+                        <time class="reloj"></time>
+                    </div>
+                    <input id="submit-entrada" type="submit" value="Enviar" disabled> 
+                </form>
+
+                <span id="alerta_entrada"></span>
+            </div>
+        </div>
+        <div class="register_in_attendance">
+            <div class="register_attendance_content">
+                <h4 class="tittle_register_attendance">Registro Salida</h4>
+                <form action="" class="form_attendance" id="form-salida">
+                    <label for="id_out">ID</label>
+                    <input type="text" id="id_out" placeholder="ID (5 caracteres)" name="id_out" maxlength="5">
+                    <div class="form_group_hz">
+                        <label for="reloj">Hora de Salida: </label>
+                        <time class="reloj"></time>
+                    </div>
+                     <input id="submit-salida" type="submit" value="Enviar" disabled>
+                </form>
+                <span id="alerta_salida"></span>
+            </div>
+        </div>
+    </div>
+</div>
