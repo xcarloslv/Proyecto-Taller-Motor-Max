@@ -19,11 +19,11 @@ Este proyecto demuestra la capacidad de construir aplicaciones web orientadas a 
 
 ## ✨ Características Principales
 
-* 🔐 **Autenticación y Control de Acceso:** Sistema de inicio de sesión seguro (`login.js`) para proteger la información operativa y restringir el acceso según el rol del usuario.
-* 📊 **Dashboard Ejecutivo:** Panel centralizado con visualización rápida de indicadores clave de rendimiento, estado del personal y resumen de órdenes.
-* ⏱️ **Control de Asistencia:** Módulos dedicados para el pase de lista diario (`take_attendance`) y consulta de historiales de puntualidad y asistencia (`show_attendance`).
-* 📈 **Gestión de Productividad:** Seguimiento detallado del desempeño técnico y eficiencia operativa mediante vistas analíticas (`productivity`).
-* 🎓 **Control de Capacitaciones:** Registro y monitoreo de entrenamientos técnicos (`take_training` / `show_training`) para asegurar la actualización continua del personal.
+*  **Autenticación y Control de Acceso:** Sistema de inicio de sesión seguro (`login.js`) para proteger la información operativa y restringir el acceso según el rol del usuario.
+*  **Dashboard Ejecutivo:** Panel centralizado con visualización rápida de indicadores clave de rendimiento, estado del personal y resumen de órdenes.
+*  **Control de Asistencia:** Módulos dedicados para el pase de lista diario (`take_attendance`) y consulta de historiales de puntualidad y asistencia (`show_attendance`).
+*  **Gestión de Productividad:** Seguimiento detallado del desempeño técnico y eficiencia operativa mediante vistas analíticas (`productivity`).
+*  **Control de Capacitaciones:** Registro y monitoreo de entrenamientos técnicos (`take_training` / `show_training`) para asegurar la actualización continua del personal.
 
 ---
 
@@ -89,4 +89,4 @@ Sigue estos pasos para ejecutar el proyecto en tu entorno local:
 * Organización de código modular y mantenimiento de flujos de trabajo limpios.
 
 ---
-Desarrollado con 💼 por **[Tu Nombre]** — [Enlace a tu LinkedIn] | [Enlace a tu Portafolio]
+Desarrollado con 💼 por **Carlos Emanuel López Villanueva]** 
