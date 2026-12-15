@@ -11,7 +11,7 @@
 
 ---
 
-## 📋 Descripción del Proyecto
+##  Descripción del Proyecto
 
 **Taller MotorMax** es una solución integral de escritorio diseñada para optimizar la administración del personal técnico y el seguimiento operativo en talleres mecánicos. Construida bajo una arquitectura de procesos separados de **Electron (`Main Process` y `Renderer Process`)**, la aplicación se comunica de forma asíncrona mediante eventos IPC (`ipcMain` / `ipcRenderer`) con una base de datos relacional en **SQL Server**.
 
@@ -19,39 +19,39 @@ El sistema funciona como una **Single Page Application (SPA)** de escritorio que
 
 ---
 
-## ✨ Módulos, Funcionalidades y Reglas de Negocio
+##  Módulos, Funcionalidades y Reglas de Negocio
 
-### 1. 🔐 Autenticación y Control de Acceso Basado en Roles (RBAC)
+### 1.  Autenticación y Control de Acceso Basado en Roles (RBAC)
 * **Gestión de Ventanas Independientes:** Inicia en una ventana dedicada (`450x600`) sin barra de menú nativa y, tras validar credenciales contra la tabla `Permisos` en SQL Server, transiciona al entorno principal (`1200x800`).
 * **Permisos Dinámicos en Frontend (`applyPermissions`):**
   * **Rol `Tecnico`:** Interfaz bloqueada en modo terminal de checado; oculta el Dashboard, reportes y consultas históricas, permitiendo únicamente el registro de entrada/salida.
   * **Rol `Admin` (Recursos Humanos):** Acceso completo al panel ejecutivo, auditoría de asistencias, gestión de capacitaciones y generación de reportes.
 
-### 2. ⏱️ Terminal de Asistencia Inteligente y Cálculo de Retardos
+### 2.  Terminal de Asistencia Inteligente y Cálculo de Retardos
 * **Validación en Tiempo Real:** Reloj sincronizado segundo a segundo y validación estricta de ID de técnico (exactamente 5 caracteres alfanuméricos en mayúsculas).
 * **Motor de Reglas de Horario (UTC-6 / CST):**
   * **Entradas:** Bloqueadas antes de las **08:00 AM**. Si el registro ocurre después de las 08:00 AM, calcula automáticamente los **minutos exactos de retardo** (`minutosRetardo`).
   * **Salidas:** Bloqueadas antes de las **05:00 PM (17:00 hrs)**.
   * **Integridad de Datos:** Verifica la existencia del técnico en `RegistrarTecnico` y previene registros duplicados de entrada o salida en el mismo día (`CAST(fechaHora AS DATE) = CAST(GETDATE() AS DATE)`).
 
-### 3. 📊 Dashboard Ejecutivo con KPIs Dinámicos
+### 3.  Dashboard Ejecutivo con KPIs Dinámicos
 * **Monitoreo de Plantilla Activa:** Muestra en tiempo real el conteo de técnicos que registraron entrada en el día frente al total de la plantilla activa.
 * **Gráfico Circular de Capacitación (`conic-gradient`):** Calcula dinámicamente el cumplimiento de la **Meta Mensual de Capacitación** (1 curso terminado por técnico al mes) filtrando por mes y año en curso, con indicador visual tipo semáforo:
   * 🔴 `< 40%` (Bajo) | 🟠 `40% - 79%` (En progreso) | 🟢 `>= 80%` (Meta cumplida)
 
-### 4. 🎓 Gestión de Capacitaciones y Respaldo Documental
+### 4.  Gestión de Capacitaciones y Respaldo Documental
 * **Registro de Cursos Técnicos:** Permite asignar cursos (*Mecánica General, Electricidad y Electrónica Básica, Mantenimiento Preventivo, Interpretación de Manuales*) y registrar su estatus (`Terminado`, `A medias`, `No termino`).
 * **Gestión de Archivos Locales (`fs`):** Copia automáticamente los certificados subidos (`.pdf`, `.jpg`, `.png`) hacia un directorio local gestionado (`src/uploads/`) con nomenclatura única (`{idTecnico}_{timestamp}_{nombreArchivo}`) y almacena la ruta en SQL Server.
 * **Consulta Consolidada:** Utiliza `STRING_AGG` y agregación condicional en SQL para listar en una sola vista el total de cursos aprobados y los títulos obtenidos por cada técnico.
 
-### 5. 📈 Reportes Analíticos y Exportación Nativa a PDF
+### 5.  Reportes Analíticos y Exportación Nativa a PDF
 * **Reporte de Asistencia (Últimos 20 días):** Consulta SQL optimizada mediante *Common Table Expressions (CTEs)* que cruza los días asistidos por técnico contra los días laborables totales del taller para calcular el porcentaje exacto de asistencia.
 * **Reporte de Productividad (Órdenes de Trabajo):** Seguimiento de órdenes (`OrdenesTrabajo`) vinculadas al técnico asignado, fechas promesa de entrega y resaltado visual por estatus (`Terminado`, `En Proceso`).
 * **Exportación a PDF (`printToPDF`):** Genera documentos **PDF tamaño A4** mediante diálogo nativo de guardado (`dialog.showSaveDialog`), aplicando reglas CSS `@media print` para ocultar barras de navegación y formatear las tablas limpiamente para impresión.
 
 ---
 
-## 🛠️ Stack Tecnológico
+##  Stack Tecnológico
 
 | Capa | Tecnologías y Herramientas |
 | :--- | :--- |
@@ -99,7 +99,7 @@ Proyecto-Taller-Motor-Max/
 
 ---
 
-## 🗄️ Modelo de Datos (SQL Server)
+##  Modelo de Datos (SQL Server)
 
 El backend interactúa mediante consultas parametrizadas con las siguientes entidades principales en la base de datos `Taller`:
 
@@ -111,7 +111,7 @@ El backend interactúa mediante consultas parametrizadas con las siguientes enti
 
 ---
 
-## 🚀 Instalación y Ejecución Local
+##  Instalación y Ejecución Local
 
 1. **Clonar el repositorio:**
    ```bash
@@ -146,7 +146,7 @@ El backend interactúa mediante consultas parametrizadas con las siguientes enti
 
 ---
 
-## 💡 Competencias Técnicas Demostradas
+##  Competencias Técnicas Demostradas
 
 * **Arquitectura Electron & IPC:** Comunicación desacoplada y segura entre la interfaz web y el sistema operativo mediante canales de eventos (`ipcMain` / `ipcRenderer`).
 * **Ingeniería SQL Avanzada:** Uso de *Common Table Expressions (`WITH`)*, `STRING_AGG`, `CONCAT_WS` y consultas parametrizadas (`sql.VarChar`, `sql.Date`, `sql.Int`) para prevenir inyección SQL.
@@ -154,4 +154,4 @@ El backend interactúa mediante consultas parametrizadas con las siguientes enti
 * **Manejo del Sistema de Archivos y PDF:** Automatización de copias de seguridad de documentos locales con `fs` y generación nativa de reportes imprimibles.
 
 ---
-Desarrollado con 💼 por **[Tu Nombre]** — [Enlace a tu LinkedIn] | [Enlace a tu Portafolio]
+Desarrollado con 💼 por **Carlos Emanuel López Villanueva ** 
